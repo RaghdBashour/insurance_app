@@ -28,7 +28,19 @@ export default function DashboardPage() {
     } else {
       root.classList.remove("dark")
     }
-    const inputData:formdata = window.localStorage.getItem('formInput')?JSON.parse(window.localStorage.getItem('formInput') as string):{
+
+    getStroedValues()
+
+}, [isDark])
+
+const storeData = ()=>{
+
+  window.localStorage.setItem("formInput", JSON.stringify({ ...formData }))
+
+}
+
+const getStroedValues = ()=>{
+      const inputData:formdata = window.localStorage.getItem('formInput')?JSON.parse(window.localStorage.getItem('formInput') as string):{
     age: "",
     gender:'',
     bmi:'',
@@ -39,10 +51,8 @@ export default function DashboardPage() {
     region:''
     
   }
-  const stroedData = inputData || {} as formdata
-  setFormData(stroedData)
-
-}, [isDark])
+  setFormData(inputData || {} as formdata)
+}
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -74,7 +84,6 @@ export default function DashboardPage() {
 
       const data = await response.json()
       setPrediction(data.prediction)
-      window.localStorage.setItem("formInput", JSON.stringify({ ...formData }))
     } catch {
       setError("Failed to get prediction. Please try again.")
     } finally {
@@ -259,6 +268,7 @@ export default function DashboardPage() {
 
                 <button
                   type="submit"
+                  onClick={storeData}
                   className="w-full border-2 border-primary bg-primary text-primary-foreground rounded-lg px-4 py-2 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-300 "
                   disabled={!isFormValid || isLoading}
                 >

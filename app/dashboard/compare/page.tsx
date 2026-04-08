@@ -29,22 +29,10 @@ export default function ComparePage() {
     // region:'1'
   // }
 
-  const inputData:formdata = window.localStorage.getItem('formInput')?JSON.parse(window.localStorage.getItem('formInput') as string):{
-    age: "30",
-    gender:'1',
-    bmi:'25.0',
-    bloodpressure:'120',
-    diabetic:'0',
-    children:'0',
-    smoker:'0',
-    region:'1'
-
-  }
-
-
   useEffect(() => {
     const isDark = document.documentElement.classList.contains("dark")
     setDarkMode(isDark)
+    
   }, [])
 
   useEffect(() => {
@@ -59,6 +47,17 @@ export default function ComparePage() {
     async function fetchModels() {
       try {
         setLoading(true)
+    const inputData:formdata = window.localStorage.getItem('formInput')?JSON.parse(window.localStorage.getItem('formInput') as string):{
+    age: "30",
+    gender:'1',
+    bmi:'25.0',
+    bloodpressure:'120',
+    diabetic:'0',
+    children:'0',
+    smoker:'0',
+    region:'1'
+
+  }
         setError(null)
         const response= await fetch(`${process.env.NEXT_PUBLIC_API}/compare` , {
           method:'POST',
@@ -89,7 +88,7 @@ export default function ComparePage() {
     }
 
     fetchModels()
-  }, [inputData.age  ,inputData.gender,inputData.bloodpressure , inputData.diabetic , inputData.children , inputData.smoker , inputData.region , inputData.bmi])
+  }, [])
 
   const bestAccuracy = models.length > 0 ? Math.max(...models.map(m => m.score)) : 0
   const lowestPrediction = models.length > 0 ? Math.min(...models.map(m => m.result)) : 0
