@@ -16,7 +16,19 @@ export default function DashboardPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [prediction, setPrediction] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const inputData:formdata = window.localStorage.getItem('formInput')?JSON.parse(window.localStorage.getItem('formInput') as string):{
+
+
+
+  const [formData, setFormData] = useState( {} as formdata)
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (isDark) {
+      root.classList.add("dark")
+    } else {
+      root.classList.remove("dark")
+    }
+    const inputData:formdata = window.localStorage.getItem('formInput')?JSON.parse(window.localStorage.getItem('formInput') as string):{
     age: "",
     gender:'',
     bmi:'',
@@ -27,17 +39,10 @@ export default function DashboardPage() {
     region:''
     
   }
-  const [formData, setFormData] = useState(inputData || {} as formdata)
+  const stroedData = inputData || {} as formdata
+  setFormData(stroedData)
 
-
-  useEffect(() => {
-    const root = document.documentElement
-    if (isDark) {
-      root.classList.add("dark")
-    } else {
-      root.classList.remove("dark")
-    }
-  }, [isDark])
+}, [isDark])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
