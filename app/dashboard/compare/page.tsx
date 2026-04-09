@@ -14,7 +14,7 @@ interface ModelResult {
 
 
 export default function ComparePage() {
-  const [darkMode, setDarkMode] = useState(false)
+  const [isDark, setIsDark] = useState(false)
   const [models, setModels] = useState<ModelResult[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -31,17 +31,27 @@ export default function ComparePage() {
 
   useEffect(() => {
     const isDark = document.documentElement.classList.contains("dark")
-    setDarkMode(isDark)
+    setIsDark(isDark)
     
   }, [])
 
+const saveTheme = ()=>{
+  setIsDark(!isDark)
+  window.localStorage.setItem("dark", (!isDark).toString())
+}
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark")
-    } else {
-      document.documentElement.classList.remove("dark")
+    const theme = ()=>{
+      const dark = window.localStorage.getItem('dark')
+      setIsDark(dark === 'true')
     }
-  }, [darkMode])
+    theme()
+    const root = document.documentElement
+    if (isDark) {
+      root.classList.add("dark")
+    } else {
+      root.classList.remove("dark")
+    }
+  }, [isDark])
 
   useEffect(() => {
     async function fetchModels() {
@@ -67,7 +77,7 @@ export default function ComparePage() {
         body: JSON.stringify({
           age: Number(inputData.age),
           gender: Number(inputData.gender),
-          bmi: Number(inputData.bmi),
+          bmi : (Number(inputData.weight) / ((Number(inputData.height)/100) ** 2)).toFixed(2),
           bloodpressure: Number(inputData.bloodpressure),
           diabetic: Number(inputData.diabetic),
           children: Number(inputData.children),
@@ -112,11 +122,11 @@ export default function ComparePage() {
           </div>
 
           <button
-            onClick={() => setDarkMode(!darkMode)}
+            onClick={() => saveTheme()}
             className="rounded-full p-2.5 transition-colors hover:bg-muted"
             aria-label="Toggle dark mode"
           >
-            {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </button>
         </div>
       </header>

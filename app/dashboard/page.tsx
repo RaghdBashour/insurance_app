@@ -11,17 +11,26 @@ import { Moon, Sun, ArrowLeft, Brain, Calculator, Loader2 , Scale } from "lucide
 
 import {formdata} from "@/types/formdata"
 
+
+
 export default function DashboardPage() {
   const [isDark, setIsDark] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [prediction, setPrediction] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
-
-
-
   const [formData, setFormData] = useState( {} as formdata)
 
+const saveTheme = ()=>{
+  setIsDark(!isDark)
+  window.localStorage.setItem("dark", (!isDark).toString())
+}
+
   useEffect(() => {
+    const theme = ()=>{
+      const dark = window.localStorage.getItem('dark')
+      setIsDark(dark === 'true')
+    }
+    theme()
     const root = document.documentElement
     if (isDark) {
       root.classList.add("dark")
@@ -39,8 +48,9 @@ const storeData = ()=>{
 
 }
 
+
 const getStroedValues = ()=>{
-      const inputData:formdata = window.localStorage.getItem('formInput')?JSON.parse(window.localStorage.getItem('formInput') as string):{
+  const inputData:formdata = window.localStorage.getItem('formInput')?JSON.parse(window.localStorage.getItem('formInput') as string):{
     age: "",
     gender:'',
     bmi:'',
@@ -69,7 +79,7 @@ const getStroedValues = ()=>{
         body: JSON.stringify({
           age: Number(formData.age),
           gender: Number(formData.gender),
-          bmi: Number(formData.bmi),
+          bmi : (Number(formData.weight) / ((Number(formData.height)/100) ** 2)).toFixed(2),
           bloodpressure: Number(formData.bloodpressure),
           diabetic: Number(formData.diabetic),
           children: Number(formData.children),
@@ -91,7 +101,7 @@ const getStroedValues = ()=>{
     }
   }
 
-  const isFormValid = formData.age && formData.bmi && formData.children && formData.smoker && formData.region && formData.gender && formData.bloodpressure && formData.diabetic
+  const isFormValid = formData.age  && formData.children && formData.smoker && formData.region && formData.gender && formData.bloodpressure && formData.diabetic
 
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
@@ -113,7 +123,7 @@ const getStroedValues = ()=>{
           </div>
           <button
             
-            onClick={() => setIsDark(!isDark)}
+            onClick={() => saveTheme()}
             className="rounded-full"
             aria-label="Toggle dark mode"
           >
@@ -160,18 +170,31 @@ const getStroedValues = ()=>{
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="bmi">BMI</Label>
+                    <Label htmlFor="weight">weight(Kg)</Label>
                     <Input
-                      id="bmi"
+                      id="weight"
                       type="number"
-                      placeholder="e.g., 24.5"
+                      placeholder="e.g., 82"
                       step="0.1"
                       min="0"
-                      value={formData.bmi}
-                      onChange={(e) => setFormData({ ...formData, bmi: e.target.value })}
+                      value={formData.weight}
+                      onChange={(e) => setFormData({ ...formData, weight: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="height">height(Cm)</Label>
+                    <Input
+                      id="height"
+                      type="number"
+                      placeholder="e.g., 178"
+                      step="0.1"
+                      min="0"
+                      value={formData.height}
+                      onChange={(e) => setFormData({ ...formData, height: e.target.value })}
                     />
                   </div>
                 </div>
+                
 
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div className="space-y-2">
@@ -257,10 +280,13 @@ const getStroedValues = ()=>{
                         <SelectValue placeholder="Select region" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="0">Northeast</SelectItem>
+                        {/* <SelectItem value="0">Northeast</SelectItem>
                         <SelectItem value="1">Northwest</SelectItem>
-                        <SelectItem value="2">Southeast</SelectItem>
-                        <SelectItem value="3">Southwest</SelectItem>
+                        <SelectItem value="2">Southeast</SelectItem>*/}
+                        {/* <SelectItem value="3">Southwest</SelectItem>  */}
+                        <SelectItem value='4'>syria</SelectItem>
+                        <SelectItem value='2'>lebanon</SelectItem>
+                        <SelectItem value='1'>iraq</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>

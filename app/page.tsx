@@ -9,7 +9,14 @@ import { Moon, Sun, ArrowRight, Brain, Shield, Zap, TrendingUp, CheckCircle } fr
 export default function LandingPage() {
   const [isDark, setIsDark] = useState(false)
 
+
+
   useEffect(() => {
+    const theme = ()=>{
+      const dark = window.localStorage.getItem('dark')
+      setIsDark(dark === 'true')
+    }
+    theme()
     const root = document.documentElement
     if (isDark) {
       root.classList.add("dark")
@@ -17,6 +24,12 @@ export default function LandingPage() {
       root.classList.remove("dark")
     }
   }, [isDark])
+
+const saveTheme = ()=>{
+  setIsDark(!isDark)
+  window.localStorage.setItem("dark", (!isDark).toString())
+}
+
 
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
@@ -30,7 +43,7 @@ export default function LandingPage() {
             <span className="text-xl font-semibold tracking-tight">MedPredict</span>
           </div>
           <button
-            onClick={() => setIsDark(!isDark)}
+            onClick={() => saveTheme()}
             className="rounded-full"
             aria-label="Toggle dark mode"
           >

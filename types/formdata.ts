@@ -1,7 +1,8 @@
 export type formdata = {
     age:string,
     gender: string,
-    bmi: string,    
+    weight: string,
+    height: string   ,
     bloodpressure:string,
     diabetic:string,
     children:string,
