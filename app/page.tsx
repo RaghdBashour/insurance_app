@@ -68,7 +68,7 @@ const saveTheme = ()=>{
               Make informed decisions about your healthcare coverage in seconds.
             </p>
             <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-              <button   className="gap-2 px-8 text-base border-2 border-primary bg-primary text-primary-foreground rounded-lg px-4 py-2 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-300 ">
+              <button   className="gap-2  text-base border-2 border-primary bg-primary text-primary-foreground rounded-lg px-4 py-2 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-300 ">
                 <Link className="flex justify-center items-center gap-2" href="/dashboard">
                   Get Started
                   <ArrowRight className="h-4 w-4" />
@@ -209,7 +209,7 @@ const saveTheme = ()=>{
                   Join thousands of users who have already discovered their insurance predictions with MedPredict AI.
                 </p>
                 <div className="flex flex-col gap-3 sm:flex-row">
-                  <button  className="gap-2 px-8 border-2 border-primary bg-primary text-primary-foreground rounded-lg px-4 py-2 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-300 ">
+                  <button  className="gap-2  border-2 border-primary bg-primary text-primary-foreground rounded-lg px-4 py-2 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-300 ">
                     <Link className="flex justify-center items-center gap-2" href="/dashboard">
                       Get Started Now
                       <ArrowRight className="h-4 w-4" />
